@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kado Surat untuk Christiana Thesa Nasing (Ceng Cu)</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --pink: #ff9a9e;
+  --purple: #fad0c4;
+  --shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  font-family:'Quicksand',sans-serif;
+}
+
+/* Emoji mengapung */
+.floating{
+  position:absolute;
+  font-size:2.2rem;
+  animation:floatUp 12s linear infinite;
+  opacity:.6;
+}
+@keyframes floatUp{
+  0%   {transform:translateY(100vh) scale(.5);opacity:.6;}
+  100% {transform:translateY(-10vh) scale(1);opacity:0;}
+}
+
+.gift-box{
+  width:260px;height:260px;
+  background:var(--pink);
+  border-radius:20px;
+  box-shadow:var(--shadow);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-weight:600;
+  font-size:22px;
+  color:#fff;
+  cursor:pointer;
+  transition:transform .4s ease;
+}
+.gift-box:hover{transform:scale(1.05);}
+
+.message-card{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%) scale(0);
+  width:90%;max-width:380px;
+  height:70vh;
+  background:rgba(255,192,203,0.75);
+  border-radius:16px;
+  box-shadow:var(--shadow);
+  backdrop-filter:blur(6px);
+  text-align:center;
+  overflow:hidden;
+  transition:transform .6s ease;
+  display:flex;
+  flex-direction:column;
+}
+.message-card.open{transform:translate(-50%,-50%) scale(1);}
+
+.scroll-container{
+  flex:1;
+  overflow-y:auto;
+  padding:24px;
+  scrollbar-width:none;
+  -ms-overflow-style:none;
+}
+.scroll-container::-webkit-scrollbar{display:none;}
+
+.scroll-container h1{
+  font-family:'Dancing Script',cursive;
+  color:#d6336c;
+  font-size:32px;
+  margin-bottom:16px;
+}
+.scroll-container p{
+  font-size:20px;
+  color:#4a4a4a;
+  line-height:1.8;
+  margin-bottom:1.2em;
+}
+
+.close-btn{
+  background:linear-gradient(90deg,#ff6b81,#7b61ff);
+  color:#fff;border:none;
+  padding:10px 16px;
+  border-radius:10px;
+  font-size:18px;
+  cursor:pointer;
+  margin:16px auto;
+  width:60%;
+  transition:opacity .3s ease;
+}
+.close-btn:hover{opacity:.85;}
+
+@media(max-width:600px){
+  .gift-box{width:220px;height:220px;}
+  .scroll-container h1{font-size:28px;}
+  .scroll-container p{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<!-- Emoji hati & bunga -->
+<span class="floating" style="left:10%;animation-delay:0s;">❤</span>
+<span class="floating" style="left:30%;animation-delay:3s;">❀</span>
+<span class="floating" style="left:60%;animation-delay:6s;">❤</span>
+<span class="floating" style="left:80%;animation-delay:9s;">❀</span>
+
+<div class="gift-box" id="gift">🎁 Klik untuk Buka</div>
+
+<div class="message-card" id="card">
+  <div class="scroll-container" id="scrollContent">
+    <h1>Untuk Ceng Cu Tersayang 💖</h1>
+    <p>
+      thesa itu orangnya baaik bgt, meski aku suka marah² & ngebetein, dia tetep sabar nyaaah.
+      rajin sii, tapi kadang suka ngeluh juga wkwk. sering begadang,
+      trus pagi² suka kesiangan (ketauan kan 😁).
+    </p>
+    <p>
+      sekarang udh mulai rajin makan, perutnya jadi makin gemessss, 
+      gemuk dikit tp malah bikin lucu, ko su paling manisss ututuutuuu cayank cuuu 💕.
+      ko jangan lupa makan ya, jgn skip sarapan lagi pliss.
+    </p>
+    <p>
+      pokoknya ko itu the best buat aku, suka bikin aku ketawa
+      walau aku lagi badmood. thanks for always ada buat aku,
+      love uuu muchhh 💗.
+    </p>
+    <p>
+      — dari aku yang kadang cerewet tapi selalu sayang sama kamu —
+    </p>
+  </div>
+  <button class="close-btn" id="closeBtn">Tutup Surat</button>
+</div>
+
+<script>
+const gift = document.getElementById('gift');
+const card = document.getElementById('card');
+const closeBtn = document.getElementById('closeBtn');
+const scrollContent = document.getElementById('scrollContent');
+let autoScroll;
+
+function startAutoScroll(){
+  autoScroll = setInterval(()=>{
+    scrollContent.scrollBy({top:1,behavior:'smooth'});
+    if(scrollContent.scrollTop + scrollContent.clientHeight >= scrollContent.scrollHeight){
+      clearInterval(autoScroll);
+    }
+  },50);
+}
+
+gift.addEventListener('click',()=>{
+  gift.textContent='';
+  gift.style.cursor='default';
+  setTimeout(()=>{
+    card.classList.add('open');
+    startAutoScroll();
+  },400);
+});
+
+closeBtn.addEventListener('click',()=>{
+  card.classList.remove('open');
+  clearInterval(autoScroll);
+  scrollContent.scrollTop=0;
+  gift.textContent='🎁 Klik untuk Buka';
+  gift.style.cursor='pointer';
+});
+
+scrollContent.addEventListener('wheel',()=>clearInterval(autoScroll));
+scrollContent.addEventListener('touchstart',()=>clearInterval(autoScroll));
+</script>
+</body>
+</html>
